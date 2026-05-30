@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FiveGGuard" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Premium Cosmic Dark Palette -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/secondary</item>
+        
+        <!-- Surface Settings -->
+        <item name="colorSurface">#0B0816</item> <!-- Deep Cosmic Space Background -->
+        <item name="colorSurfaceVariant">#16122C</item> <!-- Sleek Cyber Card Background -->
+        <item name="colorOnSurface">#F1F5F9</item> <!-- Off-white text -->
+        <item name="colorOnSurfaceVariant">#94A3B8</item>
+
+        <!-- Status Bar Configuration -->
+        <item name="android:statusBarColor">#0B0816</item>
+        <item name="android:windowLightStatusBar">false</item> <!-- Force WHITE icons in dark mode -->
+    </style>
+</resources>

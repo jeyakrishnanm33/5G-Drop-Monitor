@@ -1,0 +1,16 @@
+# Gradle files
+.gradle
+/build
+/*/build
+
+# Local configuration files
+local.properties
+
+# Private Signatures & Keystores (CRITICAL)
+*.jks
+*.keystore
+
+# Android Studio & IDE files
+.idea/
+*.iml
+.DS_Store

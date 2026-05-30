@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Premium Cyber Teal & Slate Palette -->
+    <color name="primary">#0D9488</color> <!-- Cyber Teal Accent -->
+    <color name="primary_dark">#0F766E</color> <!-- Deep Active Teal -->
+    <color name="secondary">#64748B</color> <!-- Pale Slate Sage -->
+    
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Dynamic Hero Card Background Colors -->
+    <color name="status_active">#0F766E</color> <!-- Solid Deep Teal Active Status -->
+        <color name="status_inactive">#27272A</color> <!-- Premium Neutral Charcoal (No Blue Tint) --> <!-- Midnight Slate Inactive Status -->
+        <color name="overlay_bg">#E618181B</color> <!-- Translucent Neutral Charcoal Overlay --> <!-- Translucent Slate Charcoal Overlay -->
+    <color name="warning_bg">#1AF59E0B</color> <!-- Translucent soft Amber warning -->
+
+    <!-- Modern Data Metrics Colors -->
+    <color name="data_ok">#0D9488</color> <!-- Safe State Cyber Teal -->
+    <color name="data_warning">#D97706</color> <!-- Warning Slate Amber -->
+    <color name="data_critical">#EF4444</color> <!-- Critical Coral Red -->
+</resources>

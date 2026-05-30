@@ -1,0 +1,1109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <!-- MAIN INTERFACE BODY -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- PREMIUM HEADER -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="?attr/colorSurface"
+            android:paddingHorizontal="16dp">
+
+            <!-- Hamburger Button -->
+            <ImageView
+                android:id="@+id/btnHamburger"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:padding="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_menu"
+                app:tint="?attr/colorOnSurface"
+                android:contentDescription="Menu Navigation" />
+
+            <!-- Title Header -->
+            <TextView
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/btnHamburger"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="8dp"
+                android:text="5G Drop Monitor"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorOnSurface"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- Dual SIM carrier selector dropdown -->
+            <LinearLayout
+                android:id="@+id/layoutSimSelector"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <Spinner
+                    android:id="@+id/spinnerSim"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:dropDownWidth="120dp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Elegant Header Border Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <!-- CORE CONTENT SWITCH CONTAINER -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ── TAB PAGE 1: HOME MONITOR ── -->
+            <ScrollView
+                android:id="@+id/pageHome"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- Live status card (3D Hero Dashboard) -->
+                                        <!-- Live status card (3D Hero Dashboard) -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="6dp">
+
+                        <!-- Card Content with background gradient directly applied (fixes the stretch bug) -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_glass_gradient"
+                            android:paddingHorizontal="24dp"
+                            android:paddingVertical="24dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal"
+                                        android:gravity="center_vertical">
+                                        
+                                        <View
+                                            android:layout_width="8dp"
+                                            android:layout_height="8dp"
+                                            android:layout_marginEnd="8dp"
+                                            android:background="@drawable/bg_status_dot" />
+
+                                        <TextView
+                                            android:id="@+id/tvStatus"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Monitoring Inactive"
+                                            android:textColor="@android:color/white"
+                                            android:textSize="20sp"
+                                            android:textStyle="bold" />
+                                    </LinearLayout>
+
+                                    <TextView
+                                        android:id="@+id/tvStatusSub"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="6dp"
+                                        android:alpha="0.8"
+                                        android:text="Enable toggle to start tracking connection drops"
+                                        android:textColor="@android:color/white"
+                                        android:textSize="12sp" />
+                                </LinearLayout>
+
+                                <com.google.android.material.switchmaterial.SwitchMaterial
+                                    android:id="@+id/switchMonitor"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:thumbTint="@color/switch_thumb_green"
+                                    app:trackTint="@color/switch_track_green" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Overlay system warning banner -->
+                    <TextView
+                        android:id="@+id/bannerOverlayPermission"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/bg_warning_banner"
+                        android:padding="14dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:text="Warning: Overlay permission not granted. Popup alerts are disabled."
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+
+                    <!-- Section Label -->
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="CONNECTION ALARMS" />
+
+                    <!-- Controls Group Card -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="16dp">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <!-- Audio warnings toggle -->
+                            <LinearLayout style="@style/SettingsRow">
+                                <LinearLayout style="@style/SettingsRowText">
+                                    <TextView style="@style/SettingTitle" android:text="Audio Warning Alerts" />
+                                    <TextView style="@style/SettingSubtitle" android:text="Play audible alarms during network events" />
+                                </LinearLayout>
+                                                                <com.google.android.material.switchmaterial.SwitchMaterial
+                                    android:id="@+id/switchSound"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:thumbTint="@color/switch_thumb_green"
+                                    app:trackTint="@color/switch_track_green" />
+                            </LinearLayout>
+
+                            <!-- Alarm custom sound pickers -->
+                            <LinearLayout
+                                android:id="@+id/layoutSoundPickers"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:background="?attr/colorSurfaceVariant"
+                                android:visibility="gone">
+
+                                <!-- Sound Picker 1: Drop -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="20dp"
+                                    android:paddingVertical="12dp">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Network drop sound (5G to 4G)"
+                                            android:textColor="?attr/colorOnSurface"
+                                            android:textSize="13sp"
+                                            android:textStyle="bold" />
+                                        <TextView
+                                            android:id="@+id/tvDropSoundName"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="2dp"
+                                            android:alpha="0.6"
+                                            android:textColor="?attr/colorOnSurface"
+                                            android:text="Default Alarm"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btnPickDropSound"
+                                        style="@style/Widget.Material3.Button.OutlinedButton"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Change"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+
+                                <!-- Sound Picker 2: Recovery -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="20dp"
+                                    android:paddingVertical="12dp">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Network recovery sound (4G to 5G)"
+                                            android:textColor="?attr/colorOnSurface"
+                                            android:textSize="13sp"
+                                            android:textStyle="bold" />
+                                        <TextView
+                                            android:id="@+id/tvRecoverySoundName"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="2dp"
+                                            android:alpha="0.6"
+                                            android:textColor="?attr/colorOnSurface"
+                                            android:text="Default Alarm"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btnPickRecoverySound"
+                                        style="@style/Widget.Material3.Button.OutlinedButton"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Change"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="?attr/colorOutlineVariant" />
+
+                            <!-- Overlay Popup toggle -->
+                            <LinearLayout style="@style/SettingsRow">
+                                <LinearLayout style="@style/SettingsRowText">
+                                    <TextView style="@style/SettingTitle" android:text="Floating Visual Popup" />
+                                    <TextView style="@style/SettingSubtitle" android:text="Draw active dashboard popup on screen" />
+                                    <TextView
+                                        android:id="@+id/btnOverlaySettings"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="4dp"
+                                        android:text="Modify overlay authorization permissions"
+                                        android:textColor="?attr/colorPrimary"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                                                                <com.google.android.material.switchmaterial.SwitchMaterial
+                                    android:id="@+id/switchOverlay"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:thumbTint="@color/switch_thumb_green"
+                                    app:trackTint="@color/switch_track_green" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="?attr/colorOutlineVariant" />
+
+                            <!-- Recovery notification toggle -->
+                            <LinearLayout style="@style/SettingsRow">
+                                <LinearLayout style="@style/SettingsRowText">
+                                    <TextView style="@style/SettingTitle" android:text="Recovery Notification" />
+                                    <TextView style="@style/SettingSubtitle" android:text="Send system banner when 5G reconnects" />
+                                </LinearLayout>
+                                                                <com.google.android.material.switchmaterial.SwitchMaterial
+                                    android:id="@+id/switchRecoveryAlert"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:thumbTint="@color/switch_thumb_green"
+                                    app:trackTint="@color/switch_track_green" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Debounce Slider Card -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="18dp"
+                            android:paddingVertical="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+                                <TextView style="@style/SettingTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:text="Signal Filter Debounce" />
+                                <TextView
+                                    android:id="@+id/tvDebounceValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="5s"
+                                    android:textColor="?attr/colorPrimary"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView style="@style/SettingSubtitle"
+                                android:layout_marginBottom="8dp"
+                                android:text="Wait duration before alarm triggers to filter brief signals" />
+
+                            <com.google.android.material.slider.Slider
+                                android:id="@+id/sliderDebounce"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:valueFrom="2"
+                                android:valueTo="15"
+                                android:stepSize="1"
+                                android:value="5" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ── TAB PAGE 2: DATA TRACK ── -->
+            <ScrollView
+                android:id="@+id/pageDataTrack"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- Master switch card for tracking -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="16dp">
+                        
+                        <LinearLayout style="@style/SettingsRow">
+                            <LinearLayout style="@style/SettingsRowText">
+                                <TextView style="@style/SettingTitle" android:text="Cellular Data Tracking" />
+                                <TextView style="@style/SettingSubtitle" android:text="Split-track local cellular carrier statistics" />
+                            </LinearLayout>
+                                                        <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/switchDataTracking"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:thumbTint="@color/switch_thumb_green"
+                                app:trackTint="@color/switch_track_green" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Details Box -->
+                    <LinearLayout
+                        android:id="@+id/layoutDataTrackingDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- 4G limit warning banner -->
+                        <TextView
+                            android:id="@+id/bannerData4gLimitExceeded"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:background="@drawable/bg_warning_banner"
+                            android:padding="14dp"
+                            android:textColor="?attr/colorOnSurface"
+                            android:text="Warning: You have crossed your set daily 4G data limit!"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                        <!-- Split Metrics Dashboard Grid -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="16dp"
+                            android:baselineAligned="false">
+
+                            <!-- 4G stats card -->
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="0dp"
+                                android:layout_height="140dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="6dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="0dp"
+                                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:orientation="vertical"
+                                    android:padding="16dp">
+                                    
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="4G LTE DATA"
+                                        android:textSize="11sp"
+                                        android:textStyle="bold"
+                                        android:textColor="?attr/colorSecondary" />
+
+                                    <TextView
+                                        android:id="@+id/tvData4gUsed"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:text="0 MB"
+                                        android:textSize="20sp"
+                                        android:textStyle="bold"
+                                        android:textColor="?attr/colorOnSurface" />
+
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1" />
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal"
+                                        android:gravity="center_vertical">
+                                        
+                                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                                            android:id="@+id/progressData4g"
+                                            android:layout_width="0dp"
+                                            android:layout_height="4dp"
+                                            android:layout_weight="1"
+                                            app:trackCornerRadius="2dp"
+                                            app:indicatorColor="@color/data_ok"
+                                            android:progress="0" />
+
+                                        <TextView
+                                            android:id="@+id/tvData4gPercent"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="8dp"
+                                            android:text="0%"
+                                            android:textSize="11sp"
+                                            android:textColor="?attr/colorOnSurface" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                            <!-- 5G stats card -->
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="0dp"
+                                android:layout_height="140dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="6dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="0dp"
+                                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:orientation="vertical"
+                                    android:padding="16dp">
+                                    
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="5G UNLIMITED"
+                                        android:textSize="11sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#10B981" />
+
+                                    <TextView
+                                        android:id="@+id/tvData5gUsed"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="8dp"
+                                        android:text="0 MB"
+                                        android:textSize="20sp"
+                                        android:textStyle="bold"
+                                        android:textColor="?attr/colorOnSurface" />
+
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1" />
+
+                                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                                        android:id="@+id/progressData5g"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="4dp"
+                                        app:trackCornerRadius="2dp"
+                                        app:indicatorColor="#10B981"
+                                        android:progress="0" />
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+                        </LinearLayout>
+
+                        <!-- Slider limits and reset options -->
+                        <androidx.cardview.widget.CardView
+                            style="@style/SettingsCard">
+                            
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingHorizontal="18dp"
+                                android:paddingVertical="16dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+                                    
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="vertical">
+                                        <TextView style="@style/SettingTitle" android:text="Daily 4G Quota Limit" />
+                                        <TextView style="@style/SettingSubtitle" android:text="Raise notification alert when 4G exceeds this limit" />
+                                    </LinearLayout>
+                                    
+                                    <TextView
+                                        android:id="@+id/tvDataLimitValue"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="1.00 GB"
+                                        android:textColor="?attr/colorPrimary"
+                                        android:textStyle="bold"
+                                        android:layout_gravity="center_vertical" />
+                                </LinearLayout>
+
+                                <com.google.android.material.slider.Slider
+                                    android:id="@+id/sliderDataLimit"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:valueFrom="128"
+                                    android:valueTo="4096"
+                                    android:stepSize="128"
+                                    android:value="1024" />
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:background="?attr/colorOutlineVariant"
+                                    android:layout_marginVertical="12dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnResetData"
+                                    style="@style/Widget.Material3.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Reset Today's Usage Statistics"
+                                    android:layout_gravity="end"
+                                    android:textColor="?attr/colorError" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ── TAB PAGE 3: HELP GUIDE ── -->
+            <ScrollView
+                android:id="@+id/pageHelp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="USER GUIDE AND ALIGNMENT" />
+
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="16dp">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1. Allow Required Permissions"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:layout_marginBottom="6dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp"
+                                android:alpha="0.8"
+                                android:textColor="?attr/colorOnSurface"
+                                android:text="The application requires Phone State Access, Notifications, Usage Statistics, and Draw Overlay permissions to detect signal status changes and track data consumption."
+                                android:layout_marginBottom="16dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2. Enable Connection Monitoring"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:layout_marginBottom="6dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp"
+                                android:alpha="0.8"
+                                android:textColor="?attr/colorOnSurface"
+                                android:text="Toggle the 'Monitoring' master switch on the Home tab. The background service will spin up and show a persistent connection status in your Android notification shade."
+                                android:layout_marginBottom="16dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="3. Configure Audio drop Alarms"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:layout_marginBottom="6dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp"
+                                android:alpha="0.8"
+                                android:textColor="?attr/colorOnSurface"
+                                android:text="Activate 'Audio Warnings' to pick separate alarm tones for connection drop and connection recovery. You can test these by switching your cellular SIM state."
+                                android:layout_marginBottom="16dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4. Set Data Warnings"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:textColor="?attr/colorPrimary"
+                                android:layout_marginBottom="6dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp"
+                                android:alpha="0.8"
+                                android:textColor="?attr/colorOnSurface"
+                                android:text="Enable 'Cellular Data Tracking' under the Analytics tab. Set your slider limits. An in-app glowing danger layout will trigger immediately once your 4G cellular consumption crosses the target." />
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ── TAB PAGE 4: FAQs LIST ── -->
+            <ScrollView
+                android:id="@+id/pageFaqs"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="TECHNICAL REFERENCE" />
+
+                    <!-- FAQ Card 1 -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="12dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q: How does the split data counter distinguish between 4G and 5G network bands?" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:alpha="0.75" android:textColor="?attr/colorOnSurface" android:text="A: 5G Guard listens directly to display and override cellular info broadcasts from the Android telephony framework. When high-speed NSA or SA 5G bands are active, the bytes are routed to the 5G counter. Otherwise, cellular traffic is registered under 4G LTE." />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- FAQ Card 2 -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="12dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q: Why does the 4G data count differ slightly from my cellular carrier's billing cycle?" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:alpha="0.75" android:textColor="?attr/colorOnSurface" android:text="A: Android's local TrafficStats queries the network interfaces directly, which tracks raw transmitted bytes. Carriers might use round-up limits per session, excluded free-data subdomains, or different timezones for daily resets. We recommend setting a slightly lower limit than your actual carrier cap as a safety cushion." />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- FAQ Card 3 -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="12dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q: Does background tracking drain my device battery significantly?" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:alpha="0.75" android:textColor="?attr/colorOnSurface" android:text="A: No. The background monitor operates on a passive, highly optimized event-driven loop. Signal telemetry checks are debounced, and traffic query baselines are evaluated in tiny, memory-resident buffers, resulting in less than 1% battery consumption daily." />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- FAQ Card 4 -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="12dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q: What should I do if the background service gets terminated on my device?" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:alpha="0.75" android:textColor="?attr/colorOnSurface" android:text="A: Certain manufacturer skins (like MIUI/HyperOS, Realme UI) have highly aggressive RAM cleaners. To guarantee infinite background uptime, please open App Info, select Battery Saver, and switch it to 'No Restrictions'." />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- FAQ Card 5 -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard"
+                        android:layout_marginBottom="12dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q: Can I custom-tune the drop alarm volume independently of my system settings?" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:alpha="0.75" android:textColor="?attr/colorOnSurface" android:text="A: Alarms are played through the standard Android alarm system channel, meaning they scale with your phone's media and alarm slider volume. This ensures they sound clearly even when the app is in the background." />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- FAQ Card 6 -->
+                    <androidx.cardview.widget.CardView
+                        style="@style/SettingsCard">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Q: Are my location data or browsing logs tracked when checking cell towers?" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:alpha="0.75" android:textColor="?attr/colorOnSurface" android:text="A: Absolutely not. 5G Guard checks network generation info purely through local display override layers. The app requires no location permissions, collects zero device history, and does not possess any internet transmission code, ensuring complete user privacy." />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+
+        <!-- Elegant Border Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <!-- ── FLOATING MATERIAL 3 BOTTOM DOCK NAV ── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+            <LinearLayout
+                android:id="@+id/bottomNavBar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- Home Tab Button -->
+                <LinearLayout
+                    android:id="@+id/btnTabHome"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="?android:attr/selectableItemBackground">
+                    
+                    <LinearLayout
+                        android:id="@+id/layoutTabHomePill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_nav_pill">
+                        
+                        <ImageView
+                            android:id="@+id/ivTabHomeIcon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_alarm"
+                            android:layout_marginEnd="6dp"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            android:id="@+id/tvTabHomeText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Monitor"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="?attr/colorPrimary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Data Track Tab Button -->
+                <LinearLayout
+                    android:id="@+id/btnTabTrack"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="?android:attr/selectableItemBackground">
+                    
+                    <LinearLayout
+                        android:id="@+id/layoutTabTrackPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp">
+                        
+                        <ImageView
+                            android:id="@+id/ivTabTrackIcon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_analytics"
+                            android:layout_marginEnd="6dp"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:id="@+id/tvTabTrackText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Analytics"
+                            android:textSize="12sp"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+    <!-- SIDE DRAWER PANEL (HAMBURGER LIST ACTIONS) -->
+    <ScrollView
+        android:id="@+id/sideDrawerContainer"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="?attr/colorSurface"
+        android:scrollbars="none"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Navigation Menu"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorOnSurface"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="16dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/colorOutlineVariant"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Drawer List Item 1: Home Monitor -->
+            <LinearLayout
+                android:id="@+id/btnDrawerHome"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_marginBottom="6dp">
+                
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_alarm"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Home Monitor"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <!-- Drawer List Item 2: Data Analytics -->
+            <LinearLayout
+                android:id="@+id/btnDrawerTrack"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_marginBottom="6dp">
+                
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_analytics"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Data Analytics"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <!-- Drawer List Item 3: Quick Guide -->
+            <LinearLayout
+                android:id="@+id/btnDrawerHelp"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_marginBottom="6dp">
+                
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_help"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Usage Guide"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <!-- Drawer List Item 4: FAQs -->
+            <LinearLayout
+                android:id="@+id/btnDrawerFaqs"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_marginBottom="6dp">
+                
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_shield"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Technical FAQs"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/colorOutlineVariant"
+                android:layout_marginVertical="16dp" />
+
+            <!-- Drawer List Item 5: Feedback -->
+            <LinearLayout
+                android:id="@+id/btnDrawerFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:background="?android:attr/selectableItemBackground">
+                
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_feedback"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Send Feedback"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.drawerlayout.widget.DrawerLayout>

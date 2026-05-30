@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
+
+        <!-- ══ STEP 1: WELCOME INTRO ══════════════════════════════════════ -->
+        <LinearLayout
+            android:id="@+id/layoutIntro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="visible">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/ic_shield"
+                android:layout_marginBottom="24dp"
+                app:tint="?attr/colorPrimary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome to 5G Drop Monitor"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorOnSurface"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Protect your data limit &amp; track 5G connectivity"
+                android:textSize="13sp"
+                android:alpha="0.7"
+                android:textColor="?attr/colorOnSurface"
+                android:layout_marginBottom="32dp" />
+
+            <!-- Feature 1: Real-time 5G Alerts -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_alarm"
+                        android:layout_marginEnd="16dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:text="Real-time Alerts" />
+                        <TextView style="@style/SettingSubtitle" android:text="Get instant audio alarms and top overlays the moment your connection drops to 4G LTE." />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Feature 2: Precise Split Data Tracking -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_analytics"
+                        android:layout_marginEnd="16dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:text="Precise Split Data Tracking" />
+                        <TextView style="@style/SettingSubtitle" android:text="Monitor your mobile data separately for 4G vs 5G. Set a 4G quota warning limit to save costs." />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Feature 3: Private & Secure -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_shield"
+                        android:layout_marginEnd="16dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:text="100% Private &amp; Secure" />
+                        <TextView style="@style/SettingSubtitle" android:text="No analytics, tracking, or network calls are sent to external servers. All operations happen strictly locally." />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOnboardingNext"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="CONTINUE"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
+        </LinearLayout>
+
+        <!-- ══ STEP 2: MANDATORY PERMISSIONS SCREEN ════════════════════════ -->
+        <LinearLayout
+            android:id="@+id/layoutPermissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Authorizations Required"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorOnSurface"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Activate all switches below to unlock the app"
+                android:textSize="12sp"
+                android:alpha="0.7"
+                android:textColor="?attr/colorOnSurface"
+                android:layout_marginBottom="24dp"
+                android:textAlignment="center" />
+
+            <!-- Permission 1: Phone -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_phone"
+                        android:layout_marginEnd="12dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:textSize="14sp" android:text="Phone State Access" />
+                        <TextView style="@style/SettingSubtitle" android:textSize="11sp" android:text="Used to read active cell signals and detect 5G connection drops." />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchOnboardingPhone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/switch_thumb_green"
+                        app:trackTint="@color/switch_track_green" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Permission 2: Notification -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_notification"
+                        android:layout_marginEnd="12dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:textSize="14sp" android:text="Notifications Access" />
+                        <TextView style="@style/SettingSubtitle" android:textSize="11sp" android:text="Required to play audio drop alerts and run the background monitor." />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchOnboardingNotif"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/switch_thumb_green"
+                        app:trackTint="@color/switch_track_green" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Permission 3: Usage Stats -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_shield"
+                        android:layout_marginEnd="12dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:textSize="14sp" android:text="Usage Statistics Access" />
+                        <TextView style="@style/SettingSubtitle" android:textSize="11sp" android:text="Enables accurate split mobile bytes tracking in real-time." />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchOnboardingUsage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/switch_thumb_green"
+                        app:trackTint="@color/switch_track_green" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Permission 4: Visual Overlay -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_overlay"
+                        android:layout_marginEnd="12dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:textSize="14sp" android:text="Visual Overlay Display" />
+                        <TextView style="@style/SettingSubtitle" android:textSize="11sp" android:text="Required to display visual HUD notifications over active games/apps." />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchOnboardingOverlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/switch_thumb_green"
+                        app:trackTint="@color/switch_track_green" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Permission 5: Sideload Bypass -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                <LinearLayout style="@style/SettingsRow">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_restricted"
+                        android:layout_marginEnd="12dp"
+                        app:tint="?attr/colorPrimary" />
+                    <LinearLayout style="@style/SettingsRowText">
+                        <TextView style="@style/SettingTitle" android:textSize="14sp" android:text="Bypass Settings Restriction" />
+                        <TextView style="@style/SettingSubtitle" android:textSize="11sp" android:text="Tap to open App Info, then tap top-right menu and choose 'Allow restricted settings' or 'Do Not Restrict'." />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchOnboardingRestricted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/switch_thumb_green"
+                        app:trackTint="@color/switch_track_green" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Android 13+ Restricted Settings Warning Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="28dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/warning_bg">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Attention: Android 13+ Users"
+                        android:textColor="#D97706"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:text="Android blocks sensitive settings for sideloaded apps. If you get a 'Restricted Setting Unavailable' error when granting Usage Access:"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:alpha="0.85"
+                        android:text="1. Turn on switch 5 (Bypass Settings Restriction) above, opening App Info.\n2. Tap the 3 dots in the top-right corner.\n3. Tap 'Allow restricted settings' (or 'Do Not Restrict') and verify.\n4. Return here and you can now turn on switch 3 (Usage Statistics Access) successfully!"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Final start button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOnboardingGetStarted"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="GET STARTED"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
